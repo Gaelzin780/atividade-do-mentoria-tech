@@ -1,0 +1,69 @@
+import java.util.Scanner;
+
+public class SistemaEscolar {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double[] notas = new double[8];
+        double[] mediasBimestrais = new double[4];
+
+        // Entrada das 8 notas
+        System.out.println("Digite as 8 notas (0 a 10):");
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i + 1) + ": ");
+            notas[i] = scanner.nextDouble();
+        }
+
+        // Cálculo das médias bimestrais
+        for (int i = 0; i < 4; i++) {
+            mediasBimestrais[i] = (notas[i * 2] + notas[i * 2 + 1]) / 2;
+        }
+
+        // Cálculo das médias semestrais
+        double mediaSemestre1 = (mediasBimestrais[0] + mediasBimestrais[1]) / 2;
+        double mediaSemestre2 = (mediasBimestrais[2] + mediasBimestrais[3]) / 2;
+
+        // Cálculo da média final
+        double mediaFinal = (mediaSemestre1 + mediaSemestre2) / 2;
+
+        // Saída formatada
+        System.out.println("\n--- Resultado ---");
+        System.out.println("1º Bimestre: " + mediasBimestrais[0]);
+        System.out.println("2º Bimestre: " + mediasBimestrais[1]);
+        System.out.println("1º Semestre: " + mediaSemestre1);
+        System.out.println("----------------------");
+        System.out.println("3º Bimestre: " + mediasBimestrais[2]);
+        System.out.println("4º Bimestre: " + mediasBimestrais[3]);
+        System.out.println("2º Semestre: " + mediaSemestre2);
+        System.out.println("----------------------");
+        System.out.println("Média Final: " + mediaFinal);
+
+        scanner.close();
+    }
+}
+import java.util.Scanner;
+
+public class ConversaoTemperatura {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Entrada da temperatura em Celsius
+        System.out.print("Digite a temperatura em Celsius (°C): ");
+        double celsius = scanner.nextDouble();
+
+        // Conversões
+        double fahrenheit = (celsius * 9 / 5) + 32;
+        double kelvin = celsius + 273.15;
+
+        // Saída formatada
+        System.out.println("\n--- Conversão de Temperatura ---");
+        System.out.println("Temperatura em Celsius: " + celsius + " °C");
+        System.out.println("Temperatura em Fahrenheit: " + fahrenheit + " °F");
+        System.out.println("Temperatura em Kelvin: " + kelvin + " K");
+
+        scanner.close();
+    }
+}
+javac SistemaEscolar.java
+javac ConversaoTemperatura.java
+java SistemaEscolar
+java ConversaoTemperatura
